@@ -2,25 +2,27 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <!-- 移动端适配：禁止页面缩放干扰手势 -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>3D旋转相册</title>
     <style>
-        *{margin: 0;padding: 0;}
-        html,body{
+        *{margin: 0; padding: 0; box-sizing: border-box;}
+        html, body {
             height: 100%;
-            touch-action: none; /* 禁止移动端默认手势滚动 */
+            width: 100%;
+            overflow: hidden;
+            background: #000;
+            touch-action: none;
             user-select: none;
             -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-tap-highlight-color: transparent;
         }
-        body{
-            overflow: hidden;
+        body {
             display: flex;
-            background: #000;
             perspective: 1000px;
             transform-style: preserve-3d;
         }
-        #box{
+        #box {
             position: relative;
             display: flex;
             width: 130px;
@@ -28,57 +30,49 @@
             margin: auto;
             transform-style: preserve-3d;
             transform: rotateX(-10deg);
+            touch-action: none;
         }
-        #box > div{
+        #box > div {
             transform-style: preserve-3d;
             position: absolute;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            line-height: 200px;
-            font-size: 50px;
-            text-align: center;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
             box-shadow: 0 0 10px #fff;
-            -webkit-box-reflect: below 10px -webkit-linear-gradient(top,rgba(0,0,0,0) 40%,rgba(0,0,0,.8) 100%);
+            -webkit-box-reflect: below 10px -webkit-linear-gradient(top, rgba(0,0,0,0) 40%, rgba(0,0,0,.8) 100%);
             background-size: cover;
             background-position: center;
         }
-        #box > div img{
-            width: 100%;
-            height: 100%;
+        #box > div img {
+            width: 100%; height: 100%;
             object-fit: cover;
             display: block;
             pointer-events: none;
         }
-        #box p{
+        #box p {
             position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            right: 0;
+            left: 0; top: 0; bottom: 0; right: 0;
             margin: auto;
-            width: 1200px;
-            height: 1200px;
-            background: -webkit-radial-gradient(center center,600px 600px,rgba(50,50,50,1),rgba(0,0,0,0));
+            width: 1200px; height: 1200px;
+            background: -webkit-radial-gradient(center center, 600px 600px, rgba(50,50,50,1), rgba(0,0,0,0));
             border-radius: 50%;
-            transform: rotateX(90deg) translate3d(-600px,0,-105px);
+            transform: rotateX(90deg) translate3d(-600px, 0, -105px);
+            pointer-events: none;
         }
     </style>
 </head>
 <body>
 <div id="box">
-    <div>< img src="pic/1.jpg" width="130" height="205"></div>
-    <div>< img src="pic/2.jpg" width="130" height="205"></div>
-    <div>< img src="pic/3.jpg" width="130" height="205"></div>
-    <div>< img src="pic/4.jpg" width="130" height="205"></div>
-    <div>< img src="pic/5.jpg" width="130" height="205"></div>
-    <div>< img src="pic/6.jpg" width="130" height="205"></div>
-    <div>< img src="pic/7.jpg" width="130" height="205"></div>
-    <div>< img src="pic/8.jpg" width="130" height="205"></div>
-    <div>< img src="pic/9.jpg" width="130" height="205"></div>
-    <div>< img src="pic/10.jpg" width="130" height="205"></div>
-    <p></p >
+    <div><img src="pic/1.jpg" width="130" height="205"></div>
+    <div><img src="pic/2.jpg" width="130" height="205"></div>
+    <div><img src="pic/3.jpg" width="130" height="205"></div>
+    <div><img src="pic/4.jpg" width="130" height="205"></div>
+    <div><img src="pic/5.jpg" width="130" height="205"></div>
+    <div><img src="pic/6.jpg" width="130" height="205"></div>
+    <div><img src="pic/7.jpg" width="130" height="205"></div>
+    <div><img src="pic/8.jpg" width="130" height="205"></div>
+    <div><img src="pic/9.jpg" width="130" height="205"></div>
+    <div><img src="pic/10.jpg" width="130" height="205"></div>
+    <p></p>
 </div>
 <script>
 setTimeout(init, 100);
@@ -88,34 +82,35 @@ function init(){
         aDiv = obox.getElementsByTagName('div');
 
     for (var i = 0; i < aDiv.length; i++) {
-        // 路径统一更新为 pic/
         aDiv[i].style.background = "url(pic/" + (i + 1) + ".jpg) center/cover";
         aDiv[i].style.transform = "rotateY(" + (i * 36) + "deg) translate3d(0,0,350px)";
         aDiv[i].style.transition = "transform 1s " + (aDiv.length - i) * 0.2 + "s";
     }
 
-    var sX, sY, nX, nY,
-        desX = 0,
-        desY = 0,
-        tX = 0,
-        tY = 10,
-        index = 0; // 滚轮/缩放初始值
+    var sX = 0, sY = 0, nX = 0, nY = 0,
+        desX = 0, desY = 0,
+        tX = 0, tY = 10,
+        index = 0;
 
-    // 惯性停止函数（鼠标松开和手指抬起共用）
+    function render(){
+        obox.style.transform = "rotateX(" + (-tY) + "deg) rotateY(" + tX + "deg)";
+    }
+
     function startInertia(){
+        clearInterval(obox.timer);
         obox.timer = setInterval(function(){
             desX *= 0.95;
             desY *= 0.95;
             tX += desX * 0.1;
             tY += desY * 0.1;
-            obox.style.transform = "rotateX(" + (-tY) + "deg) rotateY(" + tX + "deg)";
+            render();
             if (Math.abs(desX) < 0.5 && Math.abs(desY) < 0.5) {
                 clearInterval(obox.timer);
             }
         }, 13);
     }
 
-    // ================= 电脑鼠标控制 =================
+    // 鼠标控制
     document.onmousedown = function(e){
         clearInterval(obox.timer);
         e = e || window.event;
@@ -129,7 +124,7 @@ function init(){
             desY = nY - sY;
             tX += desX * 0.1;
             tY += desY * 0.1;
-            obox.style.transform = "rotateX(" + (-tY) + "deg) rotateY(" + tX + "deg)";
+            render();
             sX = nX;
             sY = nY;
         };
@@ -140,23 +135,18 @@ function init(){
         return false;
     };
 
-    // 电脑滚轮放大缩小
-    mousewheel(document, function(e){
-        e = e || window.event;
-        var d = e.wheelDelta / 120 || -e.detail / 3;
-        if (d > 0) {
-            index -= 20;
-        } else {
-            index += 30;
-        }
+    // 鼠标滚轮
+    document.addEventListener('wheel', function(e){
+        var d = e.deltaY;
+        if (d > 0) index -= 20; else index += 30;
         if (index < -900) index = -900;
         if (index > 800) index = 800;
         document.body.style.perspective = (1000 + index) + "px";
-    });
+        e.preventDefault();
+    }, { passive: false });
 
-    // ================= 手机触摸控制 =================
-    var pinchStartDist = 0,
-        pinchStartIndex = 0;
+    // 手机触摸（单指旋转 + 双指缩放）
+    var pinchStartDist = 0, pinchStartIndex = 0;
 
     function getDistance(t1, t2){
         var dx = t1.clientX - t2.clientX;
@@ -164,29 +154,30 @@ function init(){
         return Math.sqrt(dx * dx + dy * dy);
     }
 
-    document.addEventListener('touchstart', function(e){
+    // 直接用 on 方式绑定，避免 passive 兼容问题
+    document.ontouchstart = function(e){
         clearInterval(obox.timer);
         if (e.touches.length === 1) {
-            // 单指拖动旋转
             sX = e.touches[0].clientX;
             sY = e.touches[0].clientY;
+            desX = 0;
+            desY = 0;
         } else if (e.touches.length === 2) {
-            // 双指捏合缩放
             pinchStartDist = getDistance(e.touches[0], e.touches[1]);
             pinchStartIndex = index;
         }
-    }, { passive: false });
+        return false;
+    };
 
-    document.addEventListener('touchmove', function(e){
-        e.preventDefault(); // 阻止手机页面滚动/下拉刷新
+    document.ontouchmove = function(e){
         if (e.touches.length === 1) {
             nX = e.touches[0].clientX;
             nY = e.touches[0].clientY;
             desX = nX - sX;
             desY = nY - sY;
-            tX += desX * 0.25; // 手机灵敏度调高一点
+            tX += desX * 0.25;
             tY += desY * 0.25;
-            obox.style.transform = "rotateX(" + (-tY) + "deg) rotateY(" + tX + "deg)";
+            render();
             sX = nX;
             sY = nY;
         } else if (e.touches.length === 2) {
@@ -197,20 +188,15 @@ function init(){
             if (index > 800) index = 800;
             document.body.style.perspective = (1000 + index) + "px";
         }
-    }, { passive: false });
+        return false;
+    };
 
-    document.addEventListener('touchend', function(e){
+    document.ontouchend = function(e){
         if (e.touches.length === 0) {
-            startInertia(); // 手指离开后惯性缓动
+            startInertia();
         }
-    });
-
-    function mousewheel(obj, fn){
-        document.onmousewheel === null ? obj.onmousewheel = fn : addEvent(obj, "DOMMouseScroll", fn);
-    }
-    function addEvent(obj, eName, fn){
-        obj.attachEvent ? obj.attachEvent("on" + eName, fn) : obj.addEventListener(eName, fn);
-    }
+        return false;
+    };
 }
 </script>
 </body>
