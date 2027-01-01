@@ -6,274 +6,392 @@
 <title>3D旋转相册</title>
 <style>
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+margin: 0;
+padding: 0;
+box-sizing: border-box;
 }
 html,
 body {
-  height: 100%;
+height: 100%;
 }
 body {
-  overflow: hidden;
-  display: flex;
-  background: #000;
-  perspective: 1000px;
-  -webkit-perspective: 1000px;
-  transform-style: preserve-3d;
-  -webkit-transform-style: preserve-3d;
-  touch-action: none;
-  -webkit-user-select: none;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-  overscroll-behavior: none;
+overflow: hidden;
+display: flex;
+background: #000;
+perspective: 1000px;
+-webkit-perspective: 1000px;
+transform-style: preserve-3d;
+-webkit-transform-style: preserve-3d;
+touch-action: none;
+-webkit-user-select: none;
+user-select: none;
+-webkit-tap-highlight-color: transparent;
+overscroll-behavior: none;
 }
 #box {
-  position: relative;
-  width: 130px;
-  height: 200px;
-  margin: auto;
-  transform-style: preserve-3d;
-  -webkit-transform-style: preserve-3d;
-  transform: rotateX(-10deg);
+position: relative;
+width: 130px;
+height: 200px;
+margin: auto;
+transform-style: preserve-3d;
+-webkit-transform-style: preserve-3d;
+transform: rotateX(-10deg);
 }
 #box>div {
-  transform-style: preserve-3d;
-  -webkit-transform-style: preserve-3d;
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  box-shadow: 0 0 10px #fff;
-  -webkit-box-reflect: below 10px -webkit-linear-gradient(top, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, .8) 100%);
+transform-style: preserve-3d;
+-webkit-transform-style: preserve-3d;
+position: absolute;
+left: 0;
+top: 0;
+width: 100%;
+height: 100%;
+box-shadow: 0 0 10px #fff;
+-webkit-box-reflect: below 10px -webkit-linear-gradient(top, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, .8) 100%);
 }
 #box>div img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  pointer-events: none;
+width: 100%;
+height: 100%;
+object-fit: cover;
+pointer-events: none;
 }
 #box p {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  right: 0;
-  margin: auto;
-  width: 1200px;
-  height: 1200px;
-  background: -webkit-radial-gradient(center center, 600px 600px, rgba(50, 50, 50, 1), rgba(0, 0, 0, 0));
-  border-radius: 50%;
-  transform: rotateX(90deg) translate3d(-600px, 0, -105px);
-  -webkit-transform: rotateX(90deg) translate3d(-600px, 0, -105px);
+position: absolute;
+left: 0;
+top: 0;
+bottom: 0;
+right: 0;
+margin: auto;
+width: 1200px;
+height: 1200px;
+background: -webkit-radial-gradient(center center, 600px 600px, rgba(50, 50, 50, 1), rgba(0, 0, 0, 0));
+border-radius: 50%;
+transform: rotateX(90deg) translate3d(-600px, 0, -105px);
+-webkit-transform: rotateX(90deg) translate3d(-600px, 0, -105px);
 }
 #ctrlBtn {
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  padding: 8px 12px;
-  background: rgba(255,255,255,0.25);
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  font-size: 14px;
-  z-index: 10;
+position: fixed;
+right: 16px;
+bottom: 16px;
+padding: 8px 12px;
+background: rgba(255,255,255,0.25);
+color: #fff;
+border: none;
+border-radius: 6px;
+font-size: 14px;
+z-index: 10;
+}
+#audioPlayer {
+position: fixed;
+left: 16px;
+bottom: 16px;
+width: 280px;
+padding: 12px;
+background: rgba(255,255,255,0.18);
+border-radius: 10px;
+color: #fff;
+font-size: 14px;
+z-index: 20;
+touch-action: auto;
+}
+.audio-row {
+display: flex;
+gap: 8px;
+align-items: center;
+margin-bottom: 8px;
+}
+#playBtn {
+padding: 4px 10px;
+border: none;
+border-radius: 4px;
+background: rgba(255,255,255,0.3);
+color: #fff;
+cursor: pointer;
+}
+#progress {
+flex: 1;
+}
+#volume {
+width: 80px;
+}
+.time-text {
+font-size: 12px;
+color: #ddd;
 }
 </style>
 </head>
 <body>
 <div id="box">
-  <div><img src="pic/1.jpg" alt=""></div>
-  <div><img src="pic/2.jpg" alt=""></div>
-  <div><img src="pic/3.jpg" alt=""></div>
-  <div><img src="pic/4.jpg" alt=""></div>
-  <div><img src="pic/5.jpg" alt=""></div>
-  <div><img src="pic/6.jpg" alt=""></div>
-  <div><img src="pic/7.jpg" alt=""></div>
-  <div><img src="pic/8.jpg" alt=""></div>
-  <div><img src="pic/9.jpg" alt=""></div>
-  <div><img src="pic/10.jpg" alt=""></div>
-  <p></p>
+<div><img src="pic/1.jpg" alt=""></div>
+<div><img src="pic/2.jpg" alt=""></div>
+<div><img src="pic/3.jpg" alt=""></div>
+<div><img src="pic/4.jpg" alt=""></div>
+<div><img src="pic/5.jpg" alt=""></div>
+<div><img src="pic/6.jpg" alt=""></div>
+<div><img src="pic/7.jpg" alt=""></div>
+<div><img src="pic/8.jpg" alt=""></div>
+<div><img src="pic/9.jpg" alt=""></div>
+<div><img src="pic/10.jpg" alt=""></div>
+<p></p>
 </div>
 <button id="ctrlBtn">自动旋转：开</button>
+
+<div id="audioPlayer">
+  <div class="audio-row">
+    <button id="playBtn">播放</button>
+    <input type="range" id="progress" min="0" max="100" value="0">
+  </div>
+  <div class="audio-row">
+    <span class="time-text" id="timeInfo">00:00 / 00:00</span>
+    <input type="range" id="volume" min="0" max="100" value="80">
+  </div>
+  <audio id="audio" src="music/560ce75e1e03662969505824229a2dfb.m4a" preload="metadata">
+</div>
 
 <script>
 'use strict';
 (function(){
-  const obox = document.getElementById('box');
-  const aDiv = Array.from(obox.children).filter(el => el.tagName === "DIV");
-  const total = aDiv.length;
-  const ctrlBtn = document.getElementById('ctrlBtn');
+const obox = document.getElementById('box');
+const aDiv = Array.from(obox.children).filter(el => el.tagName === "DIV");
+const total = aDiv.length;
+const ctrlBtn = document.getElementById('ctrlBtn');
+const audioPlayer = document.getElementById('audioPlayer');
 
-  // 配置
-  const MIN_PERSP = 100;
-  const MAX_PERSP = 3000;
-  const autoSpeed = 0.15;
-  const resumeDelay = 3000;
+const MIN_PERSP = 100;
+const MAX_PERSP = 3000;
+const autoSpeed = 0.15;
+const resumeDelay = 3000;
 
-  let tX = 0;
-  let tY = 10;
-  let vX = 0;
-  let vY = 0;
-  let isDragging = false;
-  let isPinching = false;
-  let dragLastX = 0, dragLastY = 0;
-  let pinchStartDist = 0;
-  let pinchStartPersp = 1000;
-  let autoOn = true;
-  let resumeTimer = null;
-  let lastTime = 0;
+let tX = 0;
+let tY = 10;
+let vX = 0;
+let vY = 0;
+let isDragging = false;
+let isPinching = false;
+let dragLastX = 0, dragLastY = 0;
+let pinchStartDist = 0;
+let pinchStartPersp = 1000;
+let autoOn = true;
+let resumeTimer = null;
+let lastTime = 0;
 
-  // 初始化图片环形位置
-  for (let i = 0; i < total; i++) {
-    const deg = i * (360 / total);
-    aDiv[i].style.transform = `rotateY(${deg}deg) translate3d(0,0,350px)`;
-    aDiv[i].style.webkitTransform = `rotateY(${deg}deg) translate3d(0,0,350px)`;
-    aDiv[i].style.transition = `transform 1s ${(total - i) * 0.2}s`;
+const audio = document.getElementById('audio');
+const playBtn = document.getElementById('playBtn');
+const progress = document.getElementById('progress');
+const volumeInput = document.getElementById('volume');
+const timeInfo = document.getElementById('timeInfo');
+
+audio.volume = 0.8;
+
+// 判断事件是否来自播放器
+function isFromPlayer(e) {
+  return e.target.closest('#audioPlayer');
+}
+
+// 播放器区域阻止事件冒泡到 document
+audioPlayer.addEventListener('mousedown', e => e.stopPropagation());
+audioPlayer.addEventListener('touchstart', e => e.stopPropagation(), { passive: true });
+audioPlayer.addEventListener('touchmove', e => e.stopPropagation(), { passive: true });
+
+for (let i = 0; i < total; i++) {
+const deg = i * (360 / total);
+aDiv[i].style.transform = `rotateY(${deg}deg) translate3d(0,0,350px)`;
+aDiv[i].style.webkitTransform = `rotateY(${deg}deg) translate3d(0,0,350px)`;
+aDiv[i].style.transition = `transform 1s ${(total - i) * 0.2}s`;
   }
 
-  function setTransform() {
-    tY = Math.max(-60, Math.min(60, tY));
-    obox.style.transform = `rotateX(${-tY}deg) rotateY(${tX}deg)`;
-    obox.style.webkitTransform = `rotateX(${-tY}deg) rotateY(${tX}deg)`;
+function setTransform() {
+tY = Math.max(-60, Math.min(60, tY));
+obox.style.transform = `rotateX(${-tY}deg) rotateY(${tX}deg)`;
+obox.style.webkitTransform = `rotateX(${-tY}deg) rotateY(${tX}deg)`;
   }
 
-  function setAutoText(){
-    ctrlBtn.innerText = autoOn ? "自动旋转：开" : "自动旋转：关";
+function setAutoText(){
+ctrlBtn.innerText = autoOn ? "自动旋转：开" : "自动旋转：关";
   }
 
-  function scheduleAutoResume(){
-    clearTimeout(resumeTimer);
-    resumeTimer = setTimeout(()=>{
-      autoOn = true;
-      setAutoText();
+function scheduleAutoResume(){
+clearTimeout(resumeTimer);
+resumeTimer = setTimeout(()=>{
+autoOn = true;
+setAutoText();
     }, resumeDelay);
   }
 
-  function dragStart(x, y) {
-    clearTimeout(resumeTimer);
-    autoOn = false;
-    setAutoText();
-    isDragging = true;
-    isPinching = false;
-    dragLastX = x;
-    dragLastY = y;
-    vX = 0;
-    vY = 0;
-  }
-  function dragMove(x, y) {
-    if (!isDragging) return;
-    const dx = x - dragLastX;
-    const dy = y - dragLastY;
-    vX = dx * 0.1;
-    vY = dy * 0.1;
-    tX += vX;
-    tY += vY;
-    dragLastX = x;
-    dragLastY = y;
-    setTransform();
-  }
-  function dragEnd() {
-    isDragging = false;
-    scheduleAutoResume();
+function dragStart(x, y) {
+clearTimeout(resumeTimer);
+autoOn = false;
+setAutoText();
+isDragging = true;
+isPinching = false;
+dragLastX = x;
+dragLastY = y;
+vX = 0;
+vY = 0;
   }
 
-  function dist(a, b) {
-    const dx = a.clientX - b.clientX, dy = a.clientY - b.clientY;
-    return Math.sqrt(dx * dx + dy * dy);
+function dragMove(x, y) {
+if (!isDragging) return;
+const dx = x - dragLastX;
+const dy = y - dragLastY;
+vX = dx * 0.1;
+vY = dy * 0.1;
+tX += vX;
+tY += vY;
+dragLastX = x;
+dragLastY = y;
+setTransform();
   }
 
-  // 主渲染循环，统一处理惯性+自转
-  function loop(time){
-    const dt = lastTime ? Math.min(32, time - lastTime) : 16;
-    lastTime = time;
-    const factor = dt / 16;
+function dragEnd() {
+isDragging = false;
+scheduleAutoResume();
+  }
 
-    if(autoOn){
-      tX += autoSpeed * factor;
+function dist(a, b) {
+const dx = a.clientX - b.clientX, dy = a.clientY - b.clientY;
+return Math.sqrt(dx * dx + dy * dy);
+  }
+
+function loop(time){
+const dt = lastTime ? Math.min(32, time - lastTime) : 16;
+lastTime = time;
+const factor = dt / 16;
+
+if(autoOn){
+tX += autoSpeed * factor;
     }
-    // 惯性衰减
-    vX *= Math.pow(0.94, factor);
-    vY *= Math.pow(0.94, factor);
-    tX += vX * factor;
-    tY += vY * factor;
+vX *= Math.pow(0.94, factor);
+vY *= Math.pow(0.94, factor);
+tX += vX * factor;
+tY += vY * factor;
 
-    setTransform();
-    requestAnimationFrame(loop);
+setTransform();
+requestAnimationFrame(loop);
   }
-  requestAnimationFrame(loop);
+requestAnimationFrame(loop);
 
-  // 鼠标
-  document.addEventListener('mousedown', function (e) {
-    dragStart(e.clientX, e.clientY);
+// 鼠标事件：播放器内直接忽略
+document.addEventListener('mousedown', function (e) {
+  if (isFromPlayer(e)) return;
+dragStart(e.clientX, e.clientY);
   });
-  document.addEventListener('mousemove', function (e) {
-    dragMove(e.clientX, e.clientY);
-  });
-  document.addEventListener('mouseup', dragEnd);
-  document.addEventListener('mouseleave', dragEnd);
 
-  // 触摸
-  document.addEventListener('touchstart', function (e) {
-    clearTimeout(resumeTimer);
-    if (e.touches.length === 1) {
-      const t = e.touches[0];
-      dragStart(t.clientX, t.clientY);
+document.addEventListener('mousemove', function (e) {
+  if (isFromPlayer(e)) return;
+dragMove(e.clientX, e.clientY);
+  });
+
+document.addEventListener('mouseup', function (e) {
+  if (isFromPlayer(e)) return;
+dragEnd();
+});
+
+document.addEventListener('mouseleave', dragEnd);
+
+// 触摸事件：播放器内直接忽略
+document.addEventListener('touchstart', function (e) {
+  if (isFromPlayer(e)) return;
+clearTimeout(resumeTimer);
+if (e.touches.length === 1) {
+const t = e.touches[0];
+dragStart(t.clientX, t.clientY);
     } else if (e.touches.length === 2) {
-      autoOn = false;
-      setAutoText();
-      isPinching = true;
-      isDragging = false;
-      pinchStartDist = dist(e.touches[0], e.touches[1]);
-      pinchStartPersp = parseFloat(getComputedStyle(document.body).perspective) || 1000;
+autoOn = false;
+setAutoText();
+isPinching = true;
+isDragging = false;
+pinchStartDist = dist(e.touches[0], e.touches[1]);
+pinchStartPersp = parseFloat(getComputedStyle(document.body).perspective) || 1000;
     }
   }, { passive: true });
 
-  document.addEventListener('touchmove', function (e) {
-    if (e.touches.length === 1 && isDragging) {
-      const t = e.touches[0];
-      dragMove(t.clientX, t.clientY);
+document.addEventListener('touchmove', function (e) {
+  if (isFromPlayer(e)) return;
+if (e.touches.length === 1 && isDragging) {
+const t = e.touches[0];
+dragMove(t.clientX, t.clientY);
     } else if (e.touches.length === 2 && isPinching) {
-      const d = dist(e.touches[0], e.touches[1]);
-      let p = pinchStartPersp * (pinchStartDist / d);
-      p = Math.max(MIN_PERSP, Math.min(MAX_PERSP, p));
-      document.body.style.perspective = p + "px";
-      document.body.style.webkitPerspective = p + "px";
+const d = dist(e.touches[0], e.touches[1]);
+let p = pinchStartPersp * (pinchStartDist / d);
+p = Math.max(MIN_PERSP, Math.min(MAX_PERSP, p));
+document.body.style.perspective = p + "px";
+document.body.style.webkitPerspective = p + "px";
     }
   }, { passive: true });
 
-  document.addEventListener('touchend', function (e) {
-    if (e.touches.length === 0) {
-      if (isDragging) dragEnd();
-      isPinching = false;
-      scheduleAutoResume();
+document.addEventListener('touchend', function (e) {
+  if (isFromPlayer(e)) return;
+if (e.touches.length === 0) {
+if (isDragging) dragEnd();
+isPinching = false;
+scheduleAutoResume();
     } else if (e.touches.length === 1) {
-      const t = e.touches[0];
-      dragStart(t.clientX, t.clientY);
+const t = e.touches[0];
+dragStart(t.clientX, t.clientY);
     }
   }, { passive: true });
-  document.addEventListener('touchcancel', function () {
-    dragEnd();
-    isPinching = false;
+
+document.addEventListener('touchcancel', function () {
+dragEnd();
+isPinching = false;
   }, { passive: true });
 
-  // 滚轮缩放
-  document.addEventListener('wheel', function (e) {
-    e.preventDefault();
-    let p = parseFloat(getComputedStyle(document.body).perspective) || 1000;
-    p += e.deltaY > 0 ? 30 : -30;
-    p = Math.max(MIN_PERSP, Math.min(MAX_PERSP, p));
-    document.body.style.perspective = p + "px";
-    document.body.style.webkitPerspective = p + "px";
+// 滚轮缩放：播放器内不触发
+document.addEventListener('wheel', function (e) {
+  if (isFromPlayer(e)) return;
+e.preventDefault();
+let p = parseFloat(getComputedStyle(document.body).perspective) || 1000;
+p += e.deltaY > 0 ? 30 : -30;
+p = Math.max(MIN_PERSP, Math.min(MAX_PERSP, p));
+document.body.style.perspective = p + "px";
+document.body.style.webkitPerspective = p + "px";
   }, { passive: false });
 
-  // 按钮开关
-  ctrlBtn.onclick = function(){
-    autoOn = !autoOn;
-    clearTimeout(resumeTimer);
-    setAutoText();
+ctrlBtn.onclick = function(){
+autoOn = !autoOn;
+clearTimeout(resumeTimer);
+setAutoText();
   };
+
+function formatTime(s) {
+if (!isFinite(s)) return "00:00";
+const m = Math.floor(s / 60);
+const sec = Math.floor(s % 60);
+return String(m).padStart(2,'0') + ":" + String(sec).padStart(2,'0');
+}
+
+playBtn.onclick = (e) => {
+  e.stopPropagation();
+  if (audio.paused) {
+    audio.play().catch(err => console.log("播放失败：", err));
+  } else {
+    audio.pause();
+  }
+};
+
+audio.onplay = () => playBtn.textContent = "暂停";
+audio.onpause = () => playBtn.textContent = "播放";
+
+audio.ontimeupdate = () => {
+  const pct = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+  progress.value = pct;
+  timeInfo.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
+};
+
+audio.onended = () => {
+  progress.value = 0;
+  playBtn.textContent = "播放";
+};
+
+progress.oninput = () => {
+  if (audio.duration) {
+    audio.currentTime = (progress.value / 100) * audio.duration;
+  }
+};
+
+volumeInput.oninput = () => {
+  audio.volume = volumeInput.value / 100;
+};
 })();
 </script>
 </body>
