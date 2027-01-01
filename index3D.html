@@ -1,231 +1,280 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>3D旋转相册</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html,
-        body {
-            height: 100%;
-        }
-
-        body {
-            overflow: hidden;
-            display: flex;
-            background: #000;
-            perspective: 1000px;
-            -webkit-perspective: 1000px;
-            transform-style: preserve-3d;
-            -webkit-transform-style: preserve-3d;
-            touch-action: none;
-            -webkit-user-select: none;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
-            overscroll-behavior: none;
-        }
-
-        #box {
-            position: relative;
-            width: 130px;
-            height: 200px;
-            margin: auto;
-            transform-style: preserve-3d;
-            -webkit-transform-style: preserve-3d;
-            transform: rotateX(-10deg);
-        }
-
-        #box>div {
-            transform-style: preserve-3d;
-            -webkit-transform-style: preserve-3d;
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            box-shadow: 0 0 10px #fff;
-            /* 倒影：渐进增强，不支持也不崩溃 */
-            -webkit-box-reflect: below 10px -webkit-linear-gradient(top, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, .8) 100%);
-        }
-
-        #box>div img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            pointer-events: none;
-        }
-
-        #box p {
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            right: 0;
-            margin: auto;
-            width: 1200px;
-            height: 1200px;
-            background: -webkit-radial-gradient(center center, 600px 600px, rgba(50, 50, 50, 1), rgba(0, 0, 0, 0));
-            border-radius: 50%;
-            transform: rotateX(90deg) translate3d(-600px, 0, -105px);
-            -webkit-transform: rotateX(90deg) translate3d(-600px, 0, -105px);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>3D旋转相册</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  overflow: hidden;
+  display: flex;
+  background: #000;
+  perspective: 1000px;
+  -webkit-perspective: 1000px;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+#box {
+  position: relative;
+  width: 130px;
+  height: 200px;
+  margin: auto;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transform: rotateX(-10deg);
+}
+#box>div {
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  box-shadow: 0 0 10px #fff;
+  -webkit-box-reflect: below 10px -webkit-linear-gradient(top, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, .8) 100%);
+}
+#box>div img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+#box p {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  margin: auto;
+  width: 1200px;
+  height: 1200px;
+  background: -webkit-radial-gradient(center center, 600px 600px, rgba(50, 50, 50, 1), rgba(0, 0, 0, 0));
+  border-radius: 50%;
+  transform: rotateX(90deg) translate3d(-600px, 0, -105px);
+  -webkit-transform: rotateX(90deg) translate3d(-600px, 0, -105px);
+}
+#ctrlBtn {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  padding: 8px 12px;
+  background: rgba(255,255,255,0.25);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  z-index: 10;
+}
+</style>
 </head>
-
 <body>
-    <div id="box">
-        <div><img src="pic/1.jpg" alt=""></div>
-        <div><img src="pic/2.jpg" alt=""></div>
-        <div><img src="pic/3.jpg" alt=""></div>
-        <div><img src="pic/4.jpg" alt=""></div>
-        <div><img src="pic/5.jpg" alt=""></div>
-        <div><img src="pic/6.jpg" alt=""></div>
-        <div><img src="pic/7.jpg" alt=""></div>
-        <div><img src="pic/8.jpg" alt=""></div>
-        <div><img src="pic/9.jpg" alt=""></div>
-        <div><img src="pic/10.jpg" alt=""></div>
-        <p></p>
-    </div>
-    <script>
-        setTimeout(init, 100);
-        function init() {
-            var obox = document.getElementById('box');
-            var aDiv = Array.from(obox.children).filter(el => el.tagName === "DIV");
-            var total = aDiv.length;
+<div id="box">
+  <div><img src="pic/1.jpg" alt=""></div>
+  <div><img src="pic/2.jpg" alt=""></div>
+  <div><img src="pic/3.jpg" alt=""></div>
+  <div><img src="pic/4.jpg" alt=""></div>
+  <div><img src="pic/5.jpg" alt=""></div>
+  <div><img src="pic/6.jpg" alt=""></div>
+  <div><img src="pic/7.jpg" alt=""></div>
+  <div><img src="pic/8.jpg" alt=""></div>
+  <div><img src="pic/9.jpg" alt=""></div>
+  <div><img src="pic/10.jpg" alt=""></div>
+  <p></p>
+</div>
+<button id="ctrlBtn">自动旋转：开</button>
 
-            for (var i = 0; i < total; i++) {
-                var deg = i * (360 / total);
-                aDiv[i].style.transform = "rotateY(" + deg + "deg) translate3d(0,0,350px)";
-                aDiv[i].style.webkitTransform = "rotateY(" + deg + "deg) translate3d(0,0,350px)";
-                aDiv[i].style.transition = "transform 1s " + (total - i) * 0.2 + "s";
-            }
+<script>
+'use strict';
+(function(){
+  const obox = document.getElementById('box');
+  const aDiv = Array.from(obox.children).filter(el => el.tagName === "DIV");
+  const total = aDiv.length;
+  const ctrlBtn = document.getElementById('ctrlBtn');
 
-            let tX = 0;
-            let tY = 10;
-            let vX = 0;
-            let vY = 0;
-            let isDragging = false;
-            let isPinching = false;
-            let dragLastX = 0, dragLastY = 0;
-            let pinchStartDist = 0;
-            let pinchStartPersp = 1000;
-            let inertiaTimer = null;
+  // 配置
+  const MIN_PERSP = 100;
+  const MAX_PERSP = 3000;
+  const autoSpeed = 0.15;
+  const resumeDelay = 3000;
 
-            function setTransform() {
-                tY = Math.max(-60, Math.min(60, tY));
-                obox.style.transform = "rotateX(" + (-tY) + "deg) rotateY(" + tX + "deg)";
-                obox.style.webkitTransform = "rotateX(" + (-tY) + "deg) rotateY(" + tX + "deg)";
-            }
+  let tX = 0;
+  let tY = 10;
+  let vX = 0;
+  let vY = 0;
+  let isDragging = false;
+  let isPinching = false;
+  let dragLastX = 0, dragLastY = 0;
+  let pinchStartDist = 0;
+  let pinchStartPersp = 1000;
+  let autoOn = true;
+  let resumeTimer = null;
+  let lastTime = 0;
 
-            function dragStart(x, y) {
-                clearInterval(inertiaTimer);
-                isDragging = true;
-                isPinching = false;
-                dragLastX = x;
-                dragLastY = y;
-                vX = 0;
-                vY = 0;
-            }
-            function dragMove(x, y) {
-                if (!isDragging) return;
-                const dx = x - dragLastX;
-                const dy = y - dragLastY;
-                vX = dx * 0.1;
-                vY = dy * 0.1;
-                tX += vX;
-                tY += vY;
-                dragLastX = x;
-                dragLastY = y;
-                setTransform();
-            }
-            function dragEnd() {
-                isDragging = false;
-                inertiaTimer = setInterval(function () {
-                    vX *= 0.94;
-                    vY *= 0.94;
-                    tX += vX;
-                    tY += vY;
-                    setTransform();
-                    if (Math.abs(vX) < 0.05 && Math.abs(vY) < 0.05) {
-                        clearInterval(inertiaTimer);
-                    }
-                }, 16);
-            }
+  // 初始化图片环形位置
+  for (let i = 0; i < total; i++) {
+    const deg = i * (360 / total);
+    aDiv[i].style.transform = `rotateY(${deg}deg) translate3d(0,0,350px)`;
+    aDiv[i].style.webkitTransform = `rotateY(${deg}deg) translate3d(0,0,350px)`;
+    aDiv[i].style.transition = `transform 1s ${(total - i) * 0.2}s`;
+  }
 
-            function dist(a, b) {
-                var dx = a.clientX - b.clientX, dy = a.clientY - b.clientY;
-                return Math.sqrt(dx * dx + dy * dy);
-            }
+  function setTransform() {
+    tY = Math.max(-60, Math.min(60, tY));
+    obox.style.transform = `rotateX(${-tY}deg) rotateY(${tX}deg)`;
+    obox.style.webkitTransform = `rotateX(${-tY}deg) rotateY(${tX}deg)`;
+  }
 
-            // 鼠标
-            document.addEventListener('mousedown', function (e) {
-                dragStart(e.clientX, e.clientY);
-            });
-            document.addEventListener('mousemove', function (e) {
-                dragMove(e.clientX, e.clientY);
-            });
-            document.addEventListener('mouseup', dragEnd);
-            document.addEventListener('mouseleave', dragEnd);
+  function setAutoText(){
+    ctrlBtn.innerText = autoOn ? "自动旋转：开" : "自动旋转：关";
+  }
 
-            // 触摸：谨慎 preventDefault，降低微信拦截风险
-            document.addEventListener('touchstart', function (e) {
-                clearInterval(inertiaTimer);
-                if (e.touches.length === 1) {
-                    var t = e.touches[0];
-                    dragStart(t.clientX, t.clientY);
-                } else if (e.touches.length === 2) {
-                    isPinching = true;
-                    isDragging = false;
-                    pinchStartDist = dist(e.touches[0], e.touches[1]);
-                    pinchStartPersp = parseFloat(getComputedStyle(document.body).perspective) || 1000;
-                }
-            });
+  function scheduleAutoResume(){
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(()=>{
+      autoOn = true;
+      setAutoText();
+    }, resumeDelay);
+  }
 
-            document.addEventListener('touchmove', function (e) {
-                if (e.touches.length === 1 && isDragging) {
-                    var t = e.touches[0];
-                    dragMove(t.clientX, t.clientY);
-                } else if (e.touches.length === 2 && isPinching) {
-                    var d = dist(e.touches[0], e.touches[1]);
-                    var p = pinchStartPersp * (pinchStartDist / d);
-                    p = Math.max(100, Math.min(3000, p));
-                    document.body.style.perspective = p + "px";
-                    document.body.style.webkitPerspective = p + "px";
-                }
-            });
+  function dragStart(x, y) {
+    clearTimeout(resumeTimer);
+    autoOn = false;
+    setAutoText();
+    isDragging = true;
+    isPinching = false;
+    dragLastX = x;
+    dragLastY = y;
+    vX = 0;
+    vY = 0;
+  }
+  function dragMove(x, y) {
+    if (!isDragging) return;
+    const dx = x - dragLastX;
+    const dy = y - dragLastY;
+    vX = dx * 0.1;
+    vY = dy * 0.1;
+    tX += vX;
+    tY += vY;
+    dragLastX = x;
+    dragLastY = y;
+    setTransform();
+  }
+  function dragEnd() {
+    isDragging = false;
+    scheduleAutoResume();
+  }
 
-            document.addEventListener('touchend', function (e) {
-                if (e.touches.length === 0) {
-                    if (isDragging) dragEnd();
-                    isPinching = false;
-                } else if (e.touches.length === 1) {
-                    var t = e.touches[0];
-                    dragStart(t.clientX, t.clientY);
-                }
-            });
-            document.addEventListener('touchcancel', function () {
-                dragEnd();
-                isPinching = false;
-            });
+  function dist(a, b) {
+    const dx = a.clientX - b.clientX, dy = a.clientY - b.clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
 
-            // 滚轮缩放
-            document.addEventListener('wheel', function (e) {
-                e.preventDefault();
-                let p = parseFloat(getComputedStyle(document.body).perspective) || 1000;
-                p += e.deltaY > 0 ? 30 : -30;
-                p = Math.max(100, Math.min(3000, p));
-                document.body.style.perspective = p + "px";
-                document.body.style.webkitPerspective = p + "px";
-            }, { passive: false });
-        }
-    </script>
+  // 主渲染循环，统一处理惯性+自转
+  function loop(time){
+    const dt = lastTime ? Math.min(32, time - lastTime) : 16;
+    lastTime = time;
+    const factor = dt / 16;
+
+    if(autoOn){
+      tX += autoSpeed * factor;
+    }
+    // 惯性衰减
+    vX *= Math.pow(0.94, factor);
+    vY *= Math.pow(0.94, factor);
+    tX += vX * factor;
+    tY += vY * factor;
+
+    setTransform();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  // 鼠标
+  document.addEventListener('mousedown', function (e) {
+    dragStart(e.clientX, e.clientY);
+  });
+  document.addEventListener('mousemove', function (e) {
+    dragMove(e.clientX, e.clientY);
+  });
+  document.addEventListener('mouseup', dragEnd);
+  document.addEventListener('mouseleave', dragEnd);
+
+  // 触摸
+  document.addEventListener('touchstart', function (e) {
+    clearTimeout(resumeTimer);
+    if (e.touches.length === 1) {
+      const t = e.touches[0];
+      dragStart(t.clientX, t.clientY);
+    } else if (e.touches.length === 2) {
+      autoOn = false;
+      setAutoText();
+      isPinching = true;
+      isDragging = false;
+      pinchStartDist = dist(e.touches[0], e.touches[1]);
+      pinchStartPersp = parseFloat(getComputedStyle(document.body).perspective) || 1000;
+    }
+  }, { passive: true });
+
+  document.addEventListener('touchmove', function (e) {
+    if (e.touches.length === 1 && isDragging) {
+      const t = e.touches[0];
+      dragMove(t.clientX, t.clientY);
+    } else if (e.touches.length === 2 && isPinching) {
+      const d = dist(e.touches[0], e.touches[1]);
+      let p = pinchStartPersp * (pinchStartDist / d);
+      p = Math.max(MIN_PERSP, Math.min(MAX_PERSP, p));
+      document.body.style.perspective = p + "px";
+      document.body.style.webkitPerspective = p + "px";
+    }
+  }, { passive: true });
+
+  document.addEventListener('touchend', function (e) {
+    if (e.touches.length === 0) {
+      if (isDragging) dragEnd();
+      isPinching = false;
+      scheduleAutoResume();
+    } else if (e.touches.length === 1) {
+      const t = e.touches[0];
+      dragStart(t.clientX, t.clientY);
+    }
+  }, { passive: true });
+  document.addEventListener('touchcancel', function () {
+    dragEnd();
+    isPinching = false;
+  }, { passive: true });
+
+  // 滚轮缩放
+  document.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    let p = parseFloat(getComputedStyle(document.body).perspective) || 1000;
+    p += e.deltaY > 0 ? 30 : -30;
+    p = Math.max(MIN_PERSP, Math.min(MAX_PERSP, p));
+    document.body.style.perspective = p + "px";
+    document.body.style.webkitPerspective = p + "px";
+  }, { passive: false });
+
+  // 按钮开关
+  ctrlBtn.onclick = function(){
+    autoOn = !autoOn;
+    clearTimeout(resumeTimer);
+    setAutoText();
+  };
+})();
+</script>
 </body>
-
 </html>
